@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin | CampusConnect</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script>Auth.require();</script>
+</head>
+<body data-page="admin">
+<header class="navbar">
+  <div class="nav-inner nav-wide">
+    <div class="nav-left">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">☰</button>
+      <a class="logo" href="dashboard.html"><span class="logo-mark">CC</span>CampusConnect</a>
+    </div>
+    <div class="nav-actions">
+      <a class="btn btn-outline" id="navUser" href="profile.html">Profile</a>
+      <button class="btn btn-light" id="logoutBtn" type="button">Log out</button>
+    </div>
+  </div>
+</header>
+<div class="dashboard-layout">
+  <aside class="sidebar" id="sidebar">
+      <a class="side-link" href="dashboard.html">🏠 Dashboard</a>
+      <div class="side-title">Campus</div>
+      <a class="side-link" href="spaces.html">🏫 Spaces</a>
+      <a class="side-link" href="events.html">📅 Events</a>
+      <a class="side-link" href="clubs.html">👥 Clubs</a>
+      <a class="side-link" href="report.html">🚨 Report an issue</a>
+      <a class="side-link" href="lost-found.html">🔎 Lost &amp; Found</a>
+      <a class="side-link" href="map.html">📍 Map</a>
+      <a class="side-link" href="food.html">🍴 Food</a>
+      <a class="side-link" href="transport.html">🚌 Transport</a>
+      <div class="side-title">My campus</div>
+      <a class="side-link" href="profile.html">👤 Profile</a>
+      <a class="side-link" href="assistant.html">💬 Assistant</a>
+      <a class="side-link" href="my-reports.html">📋 My reports</a>
+      <a class="side-link" href="admin.html" data-admin>⚙️ Admin</a>
+  </aside>
+  <main class="main">
+    <div class="page-head"><div><h1>Admin</h1><p>Issues, spaces and what students are doing.</p></div><span class="badge review">Admin</span></div>
+    <div class="grid-4">
+      <div class="card stat"><strong id="aTotal">0</strong><span>Total reports</span></div>
+      <div class="card stat"><strong id="aPending">0</strong><span>Waiting for review</span></div>
+      <div class="card stat"><strong id="aProgress">0</strong><span>In progress</span></div>
+      <div class="card stat"><strong id="aResolved">0</strong><span>Resolved</span></div>
+    </div>
+    <div class="grid-2" style="margin-top:20px">
+      <div class="card"><h3>Most reported</h3><div id="aCategories" style="margin-top:16px"></div></div>
+      <div class="card"><h3>Reports by status</h3><div id="aChart" class="chart"></div></div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <h3>All issues</h3>
+      <div style="overflow:auto;margin-top:10px">
+        <table class="table">
+          <thead><tr><th>ID</th><th>Issue</th><th>Category</th><th>Severity</th><th>Status</th><th></th></tr></thead>
+          <tbody id="adminIssues"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="grid-3" style="margin-top:20px">
+      <div class="card"><h3>🏫 Spaces</h3><p id="aSpaces"></p><button class="btn btn-light" data-toast="Space management isn't built yet">Manage spaces</button></div>
+      <div class="card"><h3>📢 Announcements</h3><p>Post updates for students.</p><button class="btn btn-light" data-toast="Announcements aren't built yet">Write announcement</button></div>
+      <div class="card"><h3>📅 Events and clubs</h3><p>Add or edit events and clubs.</p><button class="btn btn-light" data-toast="Event management isn't built yet">Manage</button></div>
+    </div>
+  </main>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="js/main.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

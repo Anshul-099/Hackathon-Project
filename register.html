@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register | CampusConnect</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+</head>
+<body class="auth-body">
+<main class="auth-wrap">
+  <a class="logo auth-logo" href="index.html"><span class="logo-mark">CC</span>CampusConnect</a>
+  <div class="card auth-card">
+    <h1>Create an account</h1>
+    <p class="muted">It takes a minute.</p>
+    <form id="registerForm" novalidate>
+      <div class="field"><label for="rName">Full name</label><input id="rName" class="input" autocomplete="name" required placeholder="Your name"></div>
+      <div class="field"><label for="rEmail">College email</label><input id="rEmail" class="input" type="email" autocomplete="email" required placeholder="you@college.edu"></div>
+      <div class="field"><label for="rId">Student ID <span class="muted">(optional)</span></label><input id="rId" class="input" placeholder="We'll make one up if you skip this"></div>
+      <div class="two-col">
+        <div class="field"><label for="rDept">Department</label><select id="rDept" class="select"><option>Computer Science &amp; Engineering</option><option>Electronics &amp; Communication</option><option>Electrical Engineering</option><option>Mechanical Engineering</option><option>Civil Engineering</option><option>Other</option></select></div>
+        <div class="field"><label for="rYear">Year</label><select id="rYear" class="select"><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></div>
+      </div>
+      <div class="field"><label for="rPassword">Password</label>
+        <div class="pw-row"><input id="rPassword" class="input" type="password" autocomplete="new-password" required minlength="6" placeholder="At least 6 characters"><button class="btn btn-light" type="button" data-toggle-pw="#rPassword,#rPassword2">Show</button></div></div>
+      <div class="field"><label for="rPassword2">Confirm password</label><input id="rPassword2" class="input" type="password" autocomplete="new-password" required></div>
+      <p class="error-text" id="formError" role="alert"></p>
+      <button class="btn btn-primary full-btn" id="submitBtn" type="submit">Create account</button>
+    </form>
+    <p class="auth-switch">Already have an account? <a id="toLogin" href="login.html">Log in</a></p>
+    <p class="small-note muted">Demo app: your account is saved in this browser only.</p>
+  </div>
+</main>
+<script src="js/register.js"></script>
+</body>
+</html>

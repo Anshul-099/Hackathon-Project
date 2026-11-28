@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | CampusConnect</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script>Auth.require();</script>
+</head>
+<body data-page="dashboard">
+<header class="navbar">
+  <div class="nav-inner nav-wide">
+    <div class="nav-left">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">☰</button>
+      <a class="logo" href="dashboard.html"><span class="logo-mark">CC</span>CampusConnect</a>
+    </div>
+    <div class="nav-actions">
+      <a class="btn btn-outline" id="navUser" href="profile.html">Profile</a>
+      <button class="btn btn-light" id="logoutBtn" type="button">Log out</button>
+    </div>
+  </div>
+</header>
+<div class="dashboard-layout">
+  <aside class="sidebar" id="sidebar">
+      <a class="side-link" href="dashboard.html">🏠 Dashboard</a>
+      <div class="side-title">Campus</div>
+      <a class="side-link" href="spaces.html">🏫 Spaces</a>
+      <a class="side-link" href="events.html">📅 Events</a>
+      <a class="side-link" href="clubs.html">👥 Clubs</a>
+      <a class="side-link" href="report.html">🚨 Report an issue</a>
+      <a class="side-link" href="lost-found.html">🔎 Lost &amp; Found</a>
+      <a class="side-link" href="map.html">📍 Map</a>
+      <a class="side-link" href="food.html">🍴 Food</a>
+      <a class="side-link" href="transport.html">🚌 Transport</a>
+      <div class="side-title">My campus</div>
+      <a class="side-link" href="profile.html">👤 Profile</a>
+      <a class="side-link" href="assistant.html">💬 Assistant</a>
+      <a class="side-link" href="my-reports.html">📋 My reports</a>
+      <a class="side-link" href="admin.html" data-admin>⚙️ Admin</a>
+  </aside>
+  <main class="main">
+    <div class="page-head">
+      <div><h1 id="greeting">Hello</h1><p>Here's what's going on around campus.</p></div>
+      <a class="btn btn-primary" href="assistant.html">Ask the assistant</a>
+    </div>
+    <div class="quick-grid">
+      <a class="quick" href="spaces.html"><div class="icon">🏫</div>Find a room</a>
+      <a class="quick" href="report.html"><div class="icon">🚨</div>Report an issue</a>
+      <a class="quick" href="events.html"><div class="icon">📅</div>Find an event</a>
+      <a class="quick" href="lost-found.html"><div class="icon">🔎</div>Lost &amp; Found</a>
+      <a class="quick" href="assistant.html"><div class="icon">💬</div>Assistant</a>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Today's timetable</h3>
+        <p class="small-note muted">Sample timetable. Real timetables need a connection to the college system.</p>
+        <table class="table">
+          <tr><th>Time</th><th>Class</th><th>Room</th></tr>
+          <tr><td>9:00 AM</td><td>Data Structures</td><td>B-204</td></tr>
+          <tr><td>11:00 AM</td><td>Web Development</td><td>B-301</td></tr>
+          <tr><td>2:00 PM</td><td>Digital Electronics</td><td>Lab-12</td></tr>
+        </table>
+      </div>
+      <div class="card"><h3>Coming up</h3><div id="upcoming"></div></div>
+    </div>
+    <div class="grid-2" style="margin-top:20px">
+      <div class="card"><h3>Announcements</h3><div id="announcements"></div></div>
+      <div class="card"><h3>Open issues on campus</h3><div id="openIssues"></div><a class="btn btn-light" href="my-reports.html">My reports →</a></div>
+    </div>
+  </main>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="js/main.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

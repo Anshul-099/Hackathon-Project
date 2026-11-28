@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusConnect</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+</head>
+<body data-page="home">
+<header class="navbar">
+  <div class="container nav-inner">
+    <a class="logo" href="index.html"><span class="logo-mark">CC</span>CampusConnect</a>
+    <nav class="nav-links">
+      <a href="dashboard.html">Dashboard</a><a href="spaces.html">Spaces</a><a href="events.html">Events</a><a href="clubs.html">Clubs</a><a href="report.html">Report</a><a href="map.html">Map</a>
+    </nav>
+    <div class="nav-actions"><a class="btn btn-outline" id="navUser" href="login.html">Log in</a><a class="btn btn-primary" data-guest href="register.html">Register</a><button class="btn btn-light" id="logoutBtn" data-authed type="button">Log out</button></div>
+  </div>
+</header>
+
+<section class="hero"><div class="container hero-grid">
+  <div>
+    <span class="eyebrow">Student campus portal</span>
+    <h1>Find a room, report a problem, catch an event.</h1>
+    <p>CampusConnect keeps the everyday campus stuff in one place: free rooms, events, clubs, food, buses, and a way to flag whatever's broken.</p>
+    <div class="hero-buttons">
+      <a class="btn btn-primary" id="heroMain" href="login.html">Log in to get started →</a>
+      <a class="btn btn-outline" data-guest href="register.html">Create an account</a>
+      <a class="btn btn-outline" href="report.html">Report an issue</a>
+    </div>
+  </div>
+  <div class="campus-visual"><div class="road"></div><div class="building one"></div><div class="building two"></div><div class="building three"></div><div class="pin a">🏫 CSE Block</div><div class="pin b">📚 Library</div></div>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="section-title"><h2>What you can do here</h2><p>Everyday campus things, without hunting for them.</p></div>
+  <div class="feature-grid">
+    <a class="card feature-card" href="spaces.html"><div class="icon">🏫</div><h3>Find a free space</h3><p>See which classrooms, labs and study rooms are free right now.</p></a>
+    <a class="card feature-card" href="report.html"><div class="icon">🚨</div><h3>Report a problem</h3><p>Flag a broken light, a leak or a pile of garbage, then follow it until it's fixed.</p></a>
+    <a class="card feature-card" href="events.html"><div class="icon">📅</div><h3>See what's on</h3><p>Hackathons, talks, fests and matches in one list.</p></a>
+    <a class="card feature-card" href="map.html"><div class="icon">📍</div><h3>Get around</h3><p>Find blocks, labs, the library, the medical center and the canteens.</p></a>
+    <a class="card feature-card" href="lost-found.html"><div class="icon">🔎</div><h3>Lost &amp; Found</h3><p>Lost your bag? Found someone's earbuds? Post it here.</p></a>
+    <a class="card feature-card" href="assistant.html"><div class="icon">💬</div><h3>Ask a question</h3><p>Type something like "where can I study?" and get a quick answer.</p></a>
+  </div>
+</div></section>
+
+<section class="section" style="background:#fff"><div class="container">
+  <div class="stats">
+    <div class="card stat"><strong id="stSpaces">0</strong><span>Spaces listed</span></div>
+    <div class="card stat"><strong id="stEvents">0</strong><span>Upcoming events</span></div>
+    <div class="card stat"><strong id="stClubs">0</strong><span>Clubs</span></div>
+    <div class="card stat"><strong id="stIssues">0</strong><span>Issues tracked</span></div>
+  </div>
+</div></section>
+
+<footer class="footer">CampusConnect © <span id="year"></span></footer>
+<div id="toast" class="toast" role="status"></div>
+<script src="js/main.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile | CampusConnect</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script>Auth.require();</script>
+</head>
+<body data-page="profile">
+<header class="navbar">
+  <div class="nav-inner nav-wide">
+    <div class="nav-left">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">☰</button>
+      <a class="logo" href="dashboard.html"><span class="logo-mark">CC</span>CampusConnect</a>
+    </div>
+    <div class="nav-actions">
+      <a class="btn btn-outline" id="navUser" href="profile.html">Profile</a>
+      <button class="btn btn-light" id="logoutBtn" type="button">Log out</button>
+    </div>
+  </div>
+</header>
+<div class="dashboard-layout">
+  <aside class="sidebar" id="sidebar">
+      <a class="side-link" href="dashboard.html">🏠 Dashboard</a>
+      <div class="side-title">Campus</div>
+      <a class="side-link" href="spaces.html">🏫 Spaces</a>
+      <a class="side-link" href="events.html">📅 Events</a>
+      <a class="side-link" href="clubs.html">👥 Clubs</a>
+      <a class="side-link" href="report.html">🚨 Report an issue</a>
+      <a class="side-link" href="lost-found.html">🔎 Lost &amp; Found</a>
+      <a class="side-link" href="map.html">📍 Map</a>
+      <a class="side-link" href="food.html">🍴 Food</a>
+      <a class="side-link" href="transport.html">🚌 Transport</a>
+      <div class="side-title">My campus</div>
+      <a class="side-link" href="profile.html">👤 Profile</a>
+      <a class="side-link" href="assistant.html">💬 Assistant</a>
+      <a class="side-link" href="my-reports.html">📋 My reports</a>
+      <a class="side-link" href="admin.html" data-admin>⚙️ Admin</a>
+  </aside>
+  <main class="main">
+    <div class="page-head"><div><h1>My profile</h1><p>Your CampusConnect account.</p></div><button class="btn btn-outline" id="editBtn" type="button">Edit details</button></div>
+    <div class="card profile-head"><div class="avatar" id="pAvatar">?</div><div><h2 id="pName"></h2><p class="muted" id="pLine"></p><p class="muted">✉ <span data-email></span></p></div></div>
+    <div class="grid-3" style="margin-top:20px">
+      <div class="card stat"><strong id="pReports">0</strong><span>Reports</span></div>
+      <div class="card stat"><strong id="pEvents">0</strong><span>Events registered</span></div>
+      <div class="card stat"><strong id="pClubs">0</strong><span>Clubs joined</span></div>
+    </div>
+    <div class="grid-2" style="margin-top:20px">
+      <div class="card"><h3>Details</h3>
+        <table class="table">
+          <tr><td>Department</td><td><b id="pDept"></b></td></tr>
+          <tr><td>Year</td><td><b id="pYear"></b></td></tr>
+          <tr><td>Email</td><td><b data-email></b></td></tr>
+          <tr><td>Account type</td><td><b id="pRole"></b></td></tr>
+          <tr><td>Campus</td><td><b>Main Campus</b></td></tr>
+        </table>
+      </div>
+      <div class="card"><h3>Recent activity</h3><div id="pActivity"></div></div>
+    </div>
+  </main>
+</div>
+
+<dialog id="editDialog">
+  <form id="editForm">
+    <h3>Edit your details</h3>
+    <div class="field"><label for="eName">Full name</label><input id="eName" class="input" required></div>
+    <div class="field"><label for="eId">Student ID</label><input id="eId" class="input" required></div>
+    <div class="field"><label for="eDept">Department</label><select id="eDept" class="select"><option>Computer Science &amp; Engineering</option><option>Electronics &amp; Communication</option><option>Electrical Engineering</option><option>Mechanical Engineering</option><option>Civil Engineering</option><option>Other</option></select></div>
+    <div class="field"><label for="eYear">Year</label><select id="eYear" class="select"><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></div>
+    <p class="small-note muted">Your email can't be changed.</p>
+    <div class="dlg-actions"><button class="btn btn-outline" type="button" id="eCancel">Cancel</button><button class="btn btn-primary" type="submit">Save</button></div>
+  </form>
+</dialog>
+<div id="toast" class="toast" role="status"></div>
+<script src="js/main.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

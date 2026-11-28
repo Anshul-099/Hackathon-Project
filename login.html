@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in | CampusConnect</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+</head>
+<body class="auth-body">
+<main class="auth-wrap">
+  <a class="logo auth-logo" href="index.html"><span class="logo-mark">CC</span>CampusConnect</a>
+  <div class="card auth-card">
+    <h1>Log in</h1>
+    <p class="muted">Welcome back. Enter your email and password.</p>
+    <form id="loginForm" novalidate>
+      <div class="field"><label for="lEmail">Email</label><input id="lEmail" class="input" type="email" autocomplete="email" required placeholder="you@college.edu"></div>
+      <div class="field"><label for="lPassword">Password</label>
+        <div class="pw-row"><input id="lPassword" class="input" type="password" autocomplete="current-password" required><button class="btn btn-light" type="button" data-toggle-pw="#lPassword">Show</button></div></div>
+      <p class="error-text" id="formError" role="alert"></p>
+      <button class="btn btn-primary full-btn" id="submitBtn" type="submit">Log in</button>
+    </form>
+    <p class="auth-switch">New here? <a id="toRegister" href="register.html">Create an account</a></p>
+    <p class="small-note muted">Demo app: accounts are saved in this browser only. To try the admin page, log in with <b>admin@campusconnect.edu</b> and password <b>admin123</b>.</p>
+  </div>
+</main>
+<script src="js/login.js"></script>
+</body>
+</html>

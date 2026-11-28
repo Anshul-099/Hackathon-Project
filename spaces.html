@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spaces | CampusConnect</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script>Auth.require();</script>
+</head>
+<body data-page="spaces">
+<header class="navbar">
+  <div class="nav-inner nav-wide">
+    <div class="nav-left">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">☰</button>
+      <a class="logo" href="dashboard.html"><span class="logo-mark">CC</span>CampusConnect</a>
+    </div>
+    <div class="nav-actions">
+      <a class="btn btn-outline" id="navUser" href="profile.html">Profile</a>
+      <button class="btn btn-light" id="logoutBtn" type="button">Log out</button>
+    </div>
+  </div>
+</header>
+<div class="dashboard-layout">
+  <aside class="sidebar" id="sidebar">
+      <a class="side-link" href="dashboard.html">🏠 Dashboard</a>
+      <div class="side-title">Campus</div>
+      <a class="side-link" href="spaces.html">🏫 Spaces</a>
+      <a class="side-link" href="events.html">📅 Events</a>
+      <a class="side-link" href="clubs.html">👥 Clubs</a>
+      <a class="side-link" href="report.html">🚨 Report an issue</a>
+      <a class="side-link" href="lost-found.html">🔎 Lost &amp; Found</a>
+      <a class="side-link" href="map.html">📍 Map</a>
+      <a class="side-link" href="food.html">🍴 Food</a>
+      <a class="side-link" href="transport.html">🚌 Transport</a>
+      <div class="side-title">My campus</div>
+      <a class="side-link" href="profile.html">👤 Profile</a>
+      <a class="side-link" href="assistant.html">💬 Assistant</a>
+      <a class="side-link" href="my-reports.html">📋 My reports</a>
+      <a class="side-link" href="admin.html" data-admin>⚙️ Admin</a>
+  </aside>
+  <main class="main">
+    <div class="page-head"><div><h1>Campus spaces</h1><p>See which classrooms, labs and study rooms are free.</p></div></div>
+    <div class="search-row">
+      <input id="spaceSearch" class="input" placeholder="🔎 Search for a space" aria-label="Search spaces">
+      <select id="buildingFilter" class="select filter" aria-label="Building"></select>
+      <select id="spaceType" class="select filter" aria-label="Type"></select>
+      <select id="availabilityFilter" class="select filter" aria-label="Availability">
+        <option value="">Free or busy</option><option value="available">Free</option><option value="busy">Busy</option>
+      </select>
+    </div>
+    <div id="spacesList" class="grid-2"></div>
+  </main>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="js/main.js"></script>
+<script src="js/spaces.js"></script>
+</body>
+</html>

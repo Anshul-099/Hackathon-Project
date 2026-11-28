@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My reports | CampusConnect</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script>Auth.require();</script>
+</head>
+<body data-page="myreports">
+<header class="navbar">
+  <div class="nav-inner nav-wide">
+    <div class="nav-left">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">☰</button>
+      <a class="logo" href="dashboard.html"><span class="logo-mark">CC</span>CampusConnect</a>
+    </div>
+    <div class="nav-actions">
+      <a class="btn btn-outline" id="navUser" href="profile.html">Profile</a>
+      <button class="btn btn-light" id="logoutBtn" type="button">Log out</button>
+    </div>
+  </div>
+</header>
+<div class="dashboard-layout">
+  <aside class="sidebar" id="sidebar">
+      <a class="side-link" href="dashboard.html">🏠 Dashboard</a>
+      <div class="side-title">Campus</div>
+      <a class="side-link" href="spaces.html">🏫 Spaces</a>
+      <a class="side-link" href="events.html">📅 Events</a>
+      <a class="side-link" href="clubs.html">👥 Clubs</a>
+      <a class="side-link" href="report.html">🚨 Report an issue</a>
+      <a class="side-link" href="lost-found.html">🔎 Lost &amp; Found</a>
+      <a class="side-link" href="map.html">📍 Map</a>
+      <a class="side-link" href="food.html">🍴 Food</a>
+      <a class="side-link" href="transport.html">🚌 Transport</a>
+      <div class="side-title">My campus</div>
+      <a class="side-link" href="profile.html">👤 Profile</a>
+      <a class="side-link" href="assistant.html">💬 Assistant</a>
+      <a class="side-link" href="my-reports.html">📋 My reports</a>
+      <a class="side-link" href="admin.html" data-admin>⚙️ Admin</a>
+  </aside>
+  <main class="main">
+    <div class="page-head"><div><h1>My reports</h1><p>Everything you've reported, and where it stands.</p></div><a class="btn btn-primary" href="report.html">+ New report</a></div>
+    <div class="card">
+      <div class="filter-row">
+        <button class="btn btn-light" data-filter="all">All</button>
+        <button class="btn btn-outline" data-filter="open">Open</button>
+        <button class="btn btn-outline" data-filter="progress">In progress</button>
+        <button class="btn btn-outline" data-filter="done">Resolved</button>
+      </div>
+      <div style="overflow:auto">
+        <table class="table">
+          <thead><tr><th>ID</th><th>Problem</th><th>Category</th><th>Location</th><th>Status</th><th>Date</th></tr></thead>
+          <tbody id="reportsTable"></tbody>
+        </table>
+      </div>
+      <p id="noReports" class="empty" style="display:none">Nothing here. When you report a problem it will show up in this list.</p>
+    </div>
+  </main>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="js/main.js"></script>
+<script src="js/reports.js"></script>
+</body>
+</html>
